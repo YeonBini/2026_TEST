@@ -1,0 +1,224 @@
+:root {
+  color-scheme: light;
+  --ink: #1d1d1f;
+  --ink-subtle: #444;
+  --paper: #f5f3ef;
+  --accent: #8a6c5a;
+  --border: rgba(0, 0, 0, 0.08);
+  --shadow: 0 30px 60px rgba(0, 0, 0, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Noto Serif KR", "Noto Sans KR", serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 48px 8vw 24px;
+}
+
+header h1 {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin: 0;
+  font-size: clamp(2.2rem, 3vw, 3rem);
+}
+
+header p {
+  margin: 12px 0 0;
+  color: var(--ink-subtle);
+  font-size: 1.05rem;
+}
+
+.menu-toggle {
+  font-family: "Noto Sans KR", sans-serif;
+  font-weight: 500;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.7);
+  color: var(--ink);
+  padding: 10px 18px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.menu-toggle:hover {
+  border-color: rgba(0, 0, 0, 0.18);
+  transform: translateY(-1px);
+}
+
+main {
+  padding: 0 8vw 80px;
+}
+
+.intro {
+  max-width: 720px;
+  font-size: 1.1rem;
+  color: var(--ink-subtle);
+  line-height: 1.8;
+}
+
+.grid {
+  margin-top: 42px;
+  display: grid;
+  gap: 28px;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+.post-card {
+  background: rgba(255, 255, 255, 0.82);
+  border-radius: 24px;
+  padding: 24px;
+  border: 1px solid var(--border);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.post-card .tag {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 0.85rem;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.post-card h2 {
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+.post-card p {
+  margin: 0;
+  color: var(--ink-subtle);
+  line-height: 1.7;
+}
+
+.post-card time {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 0.85rem;
+  color: #777;
+}
+
+.side-menu {
+  position: fixed;
+  top: 0;
+  right: 0;
+  height: 100vh;
+  width: min(320px, 86vw);
+  background: #fffaf4;
+  border-left: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  transform: translateX(100%);
+  transition: transform 0.3s ease;
+  padding: 32px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  z-index: 100;
+}
+
+.side-menu.open {
+  transform: translateX(0);
+}
+
+.side-menu-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.close-menu {
+  background: none;
+  border: none;
+  font-size: 1.4rem;
+  cursor: pointer;
+  color: var(--ink-subtle);
+}
+
+.menu-title {
+  font-family: "Noto Sans KR", sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  color: var(--accent);
+}
+
+.menu-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+details {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 1rem;
+}
+
+summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+}
+
+summary::before {
+  content: "▸";
+  transition: transform 0.2s ease;
+}
+
+details[open] summary::before {
+  transform: rotate(90deg);
+}
+
+.submenu {
+  margin: 10px 0 0 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--ink-subtle);
+}
+
+.menu-item {
+  padding-left: 16px;
+  color: var(--ink-subtle);
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  z-index: 90;
+}
+
+.overlay.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+@media (max-width: 720px) {
+  header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+}
