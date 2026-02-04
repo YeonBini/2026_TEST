@@ -4,13 +4,355 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>끄적끄적</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500&family=Noto+Serif+KR:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #1d1d1f;
+        --ink-subtle: #444;
+        --paper: #f5f3ef;
+        --accent: #8a6c5a;
+        --border: rgba(0, 0, 0, 0.08);
+        --shadow: 0 30px 60px rgba(0, 0, 0, 0.12);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Noto Serif KR", "Noto Sans KR", serif;
+        color: var(--ink);
+        background: var(--paper);
+      }
+
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 48px 8vw 24px;
+      }
+
+      header h1 {
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        margin: 0;
+        font-size: clamp(2.2rem, 3vw, 3rem);
+      }
+
+      header p {
+        margin: 12px 0 0;
+        color: var(--ink-subtle);
+        font-size: 1.05rem;
+      }
+
+      .menu-toggle {
+        font-family: "Noto Sans KR", sans-serif;
+        font-weight: 500;
+        border: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.7);
+        color: var(--ink);
+        padding: 10px 18px;
+        border-radius: 999px;
+        cursor: pointer;
+        transition: 0.2s ease;
+      }
+
+      .menu-toggle:hover {
+        border-color: rgba(0, 0, 0, 0.18);
+        transform: translateY(-1px);
+      }
+
+      main {
+        padding: 0 8vw 80px;
+      }
+
+      .intro {
+        max-width: 720px;
+        font-size: 1.1rem;
+        color: var(--ink-subtle);
+        line-height: 1.8;
+      }
+
+      .grid {
+        margin-top: 42px;
+        display: grid;
+        gap: 28px;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      }
+
+      .post-card {
+        background: rgba(255, 255, 255, 0.82);
+        border-radius: 24px;
+        padding: 24px;
+        border: 1px solid var(--border);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.06);
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .post-card .tag {
+        font-family: "Noto Sans KR", sans-serif;
+        font-size: 0.85rem;
+        color: var(--accent);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .post-card h2 {
+        margin: 0;
+        font-size: 1.3rem;
+      }
+
+      .post-card p {
+        margin: 0;
+        color: var(--ink-subtle);
+        line-height: 1.7;
+      }
+
+      .post-card time {
+        font-family: "Noto Sans KR", sans-serif;
+        font-size: 0.85rem;
+        color: #777;
+      }
+
+      .side-menu {
+        position: fixed;
+        top: 0;
+        right: 0;
+        height: 100vh;
+        width: min(320px, 86vw);
+        background: #fffaf4;
+        border-left: 1px solid var(--border);
+        box-shadow: var(--shadow);
+        transform: translateX(100%);
+        transition: transform 0.3s ease;
+        padding: 32px 28px;
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+        z-index: 100;
+      }
+
+      .side-menu.open {
+        transform: translateX(0);
+      }
+
+      .side-menu-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .close-menu {
+        background: none;
+        border: none;
+        font-size: 1.4rem;
+        cursor: pointer;
+        color: var(--ink-subtle);
+      }
+
+      .menu-title {
+        font-family: "Noto Sans KR", sans-serif;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        font-size: 0.85rem;
+        color: var(--accent);
+      }
+
+      .menu-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      details {
+        font-family: "Noto Sans KR", sans-serif;
+        font-size: 1rem;
+      }
+
+      summary {
+        cursor: pointer;
+        list-style: none;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 500;
+      }
+
+      summary::before {
+        content: "▸";
+        transition: transform 0.2s ease;
+      }
+
+      details[open] summary::before {
+        transform: rotate(90deg);
+      }
+
+      .submenu {
+        margin: 10px 0 0 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        color: var(--ink-subtle);
+      }
+
+      .menu-item {
+        padding-left: 16px;
+        color: var(--ink-subtle);
+      }
+
+      .overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.35);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s ease;
+        z-index: 90;
+      }
+
+      .overlay.open {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      @media (max-width: 720px) {
+        header {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 18px;
+        }
+      }
+    </style>
   </head>
   <body>
+    <div class="overlay" id="overlay"></div>
+    <aside class="side-menu" id="sideMenu" aria-hidden="true">
+      <div class="side-menu-header">
+        <span class="menu-title">Menu</span>
+        <button class="close-menu" id="closeMenu" aria-label="메뉴 닫기">✕</button>
+      </div>
+      <nav>
+        <ul class="menu-list">
+          <li>
+            <details>
+              <summary>일상</summary>
+              <div class="submenu">
+                <details>
+                  <summary>2026년</summary>
+                  <div class="menu-item">끄적끄적(최초에 만든 글)</div>
+                </details>
+              </div>
+            </details>
+          </li>
+          <li>
+            <details>
+              <summary>육아 기록</summary>
+              <div class="submenu">
+                <details>
+                  <summary>2026년</summary>
+                </details>
+              </div>
+            </details>
+          </li>
+          <li>
+            <details>
+              <summary>맛집</summary>
+              <div class="submenu">
+                <details>
+                  <summary>2026년</summary>
+                  <div class="menu-item">왕십리</div>
+                </details>
+              </div>
+            </details>
+          </li>
+        </ul>
+      </nav>
+    </aside>
+
+    <header>
+      <div>
+        <h1>끄적끄적</h1>
+        <p>하루의 느낌을 담아, 천천히 쌓아가는 2026년 기록.</p>
+      </div>
+      <button class="menu-toggle" id="openMenu">메뉴 열기</button>
+    </header>
+
     <main>
-      <h1>끄적끄적</h1>
-      <article>
-        <p>26년을 기록해보겠습니다</p>
-      </article>
+      <section class="intro">
+        <p>
+          브런치처럼 차분한 종이 질감과 고요한 여백을 담았습니다. 글을 읽고 쓰는
+          순간이 더 편안하게 느껴질 수 있도록 정갈한 serif 서체와 부드러운 톤의
+          색감을 맞췄습니다.
+        </p>
+      </section>
+
+      <section class="grid" aria-label="글 모음">
+        <article class="post-card">
+          <span class="tag">일상 · 2026</span>
+          <h2>끄적끄적: 시작의 기록</h2>
+          <p>봄 공기처럼 가벼운 마음으로, 작은 이야기를 차곡차곡 적어봅니다.</p>
+          <time datetime="2026-01-03">2026.01.03</time>
+        </article>
+        <article class="post-card">
+          <span class="tag">육아 기록 · 2026</span>
+          <h2>첫 걸음, 그리고 웃음</h2>
+          <p>처음으로 손을 놓은 순간, 집 안 가득 번진 작은 환호를 담았어요.</p>
+          <time datetime="2026-02-11">2026.02.11</time>
+        </article>
+        <article class="post-card">
+          <span class="tag">맛집 · 2026</span>
+          <h2>왕십리의 따뜻한 저녁</h2>
+          <p>골목 끝에서 만난 국물 한 그릇. 몸과 마음이 함께 녹아내렸습니다.</p>
+          <time datetime="2026-03-02">2026.03.02</time>
+        </article>
+        <article class="post-card">
+          <span class="tag">일상 · 2026</span>
+          <h2>조용한 오후의 기록</h2>
+          <p>햇살과 커피, 그리고 작은 메모들. 오늘도 한 페이지가 채워집니다.</p>
+          <time datetime="2026-03-18">2026.03.18</time>
+        </article>
+      </section>
     </main>
+
+    <script>
+      const openMenu = document.getElementById("openMenu");
+      const closeMenu = document.getElementById("closeMenu");
+      const sideMenu = document.getElementById("sideMenu");
+      const overlay = document.getElementById("overlay");
+
+      const openPanel = () => {
+        sideMenu.classList.add("open");
+        overlay.classList.add("open");
+        sideMenu.setAttribute("aria-hidden", "false");
+      };
+
+      const closePanel = () => {
+        sideMenu.classList.remove("open");
+        overlay.classList.remove("open");
+        sideMenu.setAttribute("aria-hidden", "true");
+      };
+
+      openMenu.addEventListener("click", openPanel);
+      closeMenu.addEventListener("click", closePanel);
+      overlay.addEventListener("click", closePanel);
+      window.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+          closePanel();
+        }
+      });
+    </script>
   </body>
 </html>
